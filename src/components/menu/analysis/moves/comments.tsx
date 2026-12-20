@@ -21,6 +21,11 @@ const RATING_FORMATS = {
     mistake: RATING_FORMATS_GUIDE._isA_,
     miss: RATING_FORMATS_GUIDE._isA_,
     blunder: RATING_FORMATS_GUIDE._isA_,
+    omegabrilliant: RATING_FORMATS_GUIDE._is_,
+    blorne: RATING_FORMATS_GUIDE._isA_Move,
+    shitty: RATING_FORMATS_GUIDE._is_,
+    megablunder: RATING_FORMATS_GUIDE._isA_,
+    omegablunder: RATING_FORMATS_GUIDE._isAn_,
 }
 
 export function FormatEval(props: {evaluation: string[], white: boolean, smaller?: boolean, best?: boolean}) {

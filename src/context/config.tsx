@@ -16,6 +16,11 @@ export interface usedRatings {
     miss: boolean,
     blunder: boolean,
     forced: boolean,
+    omegabrilliant: boolean,
+    blorne: boolean,
+    shitty: boolean,
+    megablunder: boolean,
+    omegablunder: boolean,
 }
 
 export const defaultUsedRatings: usedRatings = {
@@ -30,6 +35,11 @@ export const defaultUsedRatings: usedRatings = {
     miss: true,
     blunder: true,
     forced: true,
+    omegabrilliant: true,
+    blorne: true,
+    shitty: true,
+    megablunder: true,
+    omegablunder: true,
 }
 
 export const ConfigContext = createContext<{

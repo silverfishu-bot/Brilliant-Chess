@@ -1269,6 +1269,15 @@ function Forced({ size }: { size: number }) {
     )
 }
 
+function DemonIcon({ size, color, label }: { size: number, color: string, label: string }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx={60} cy={60} rx={60} ry={60} fill={color} />
+            <text x={60} y={60} textAnchor="middle" dominantBaseline="central" fontSize={label.length > 2 ? 46 : 64} fontWeight={900} fill="#ffffff" stroke="#000000" strokeOpacity={0.35} strokeWidth={3} paintOrder="stroke">{label}</text>
+        </svg>
+    )
+}
+
 export default function RatingSVG({ rating, size, dataset, draggable, className, style, title }: { rating: moveRating, size: number, dataset?: Dataset, draggable?: boolean, className?: string, style?: React.CSSProperties, title?: string }) {
     const propsDataset = getPropsDataset(dataset ?? {})
     const ratingProps = {size}
@@ -1297,6 +1306,16 @@ export default function RatingSVG({ rating, size, dataset, draggable, className,
                         return <Miss {...ratingProps} />
                     case 'blunder':
                         return <Blunder {...ratingProps} />
+                    case 'omegabrilliant':
+                        return <DemonIcon size={size} color="#00f0e0" label="!!!" />
+                    case 'blorne':
+                        return <DemonIcon size={size} color="#b03cff" label="B" />
+                    case 'shitty':
+                        return <DemonIcon size={size} color="#9a5a1e" label="💩" />
+                    case 'megablunder':
+                        return <DemonIcon size={size} color="#d4182f" label="??" />
+                    case 'omegablunder':
+                        return <DemonIcon size={size} color="#e000ff" label="???" />
                     case 'forced':
                         return <Forced {...ratingProps} />
                 }

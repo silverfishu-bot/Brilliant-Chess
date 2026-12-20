@@ -59,6 +59,11 @@ export default {
         highlightMistake: "var(--highlightMistake)",
         highlightMiss: "var(--highlightMiss)",
         highlightBlunder: "var(--highlightBlunder)",
+        highlightOmegabrilliant: "var(--highlightOmegabrilliant)",
+        highlightBlorne: "var(--highlightBlorne)",
+        highlightShitty: "var(--highlightShitty)",
+        highlightMegablunder: "var(--highlightMegablunder)",
+        highlightOmegablunder: "var(--highlightOmegablunder)",
 
         normalArrow: "var(--normalArrow)",
         bestArrow: "var(--bestArrow)",

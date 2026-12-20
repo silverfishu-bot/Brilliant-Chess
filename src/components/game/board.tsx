@@ -36,6 +36,11 @@ const HIGHLIGHT_COLORS = {
     mistake: "var(--highlightMistake)",
     miss: "var(--highlightMiss)",
     blunder: "var(--highlightBlunder)",
+    omegabrilliant: "var(--highlightOmegabrilliant)",
+    blorne: "var(--highlightBlorne)",
+    shitty: "var(--highlightShitty)",
+    megablunder: "var(--highlightMegablunder)",
+    omegablunder: "var(--highlightOmegablunder)",
 }
 
 const PIECES_VALUES = {

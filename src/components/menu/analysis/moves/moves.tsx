@@ -19,6 +19,11 @@ export const RATING_TEXT_COLORS = {
     mistake: "text-highlightMistake",
     miss: "text-highlightMiss",
     blunder: "text-highlightBlunder",
+    omegabrilliant: "text-highlightOmegabrilliant",
+    blorne: "text-highlightBlorne",
+    shitty: "text-highlightShitty",
+    megablunder: "text-highlightMegablunder",
+    omegablunder: "text-highlightOmegablunder",
 }
 
 function getRating(moveNumber: number, rating: moveRating | undefined, prevRating: moveRating | undefined, nextRating: moveRating | undefined, lastBookMove: number): { rating: moveRating, textClass: string } | undefined {
@@ -28,7 +33,7 @@ function getRating(moveNumber: number, rating: moveRating | undefined, prevRatin
 
     if (rating === 'best' && prevRating === 'inaccuracy') return { rating, textClass: RATING_TEXT_COLORS[rating] }
 
-    if (rating === 'blunder' || rating === 'mistake' || rating === 'miss' || rating === 'great' || rating === 'brilliant') return { rating, textClass: RATING_TEXT_COLORS[rating] }
+    if (rating === 'omegabrilliant' || rating === 'blorne' || rating === 'shitty' || rating === 'megablunder' || rating === 'omegablunder' || rating === 'blunder' || rating === 'mistake' || rating === 'miss' || rating === 'great' || rating === 'brilliant') return { rating, textClass: RATING_TEXT_COLORS[rating] }
 
     return
 }

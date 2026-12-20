@@ -75,7 +75,7 @@ export default function PlayersAccuracy(props: { reducedSummary: boolean, player
 
             let moveAccuracy: number = NaN
             switch (rating) {
-                case 'brilliant': case 'great': case 'best': case 'book':
+                case 'brilliant': case 'omegabrilliant': case 'great': case 'best': case 'book':
                     moveAccuracy = 100
                     break
                 case 'excellent':
@@ -90,7 +90,10 @@ export default function PlayersAccuracy(props: { reducedSummary: boolean, player
                 case 'mistake':
                     moveAccuracy = 20
                     break
-                case 'blunder':
+                case 'blorne':
+                    moveAccuracy = 50
+                    break
+                case 'blunder': case 'shitty': case 'megablunder': case 'omegablunder':
                     moveAccuracy = 0
                     break
             }

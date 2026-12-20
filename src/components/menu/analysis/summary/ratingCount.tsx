@@ -13,9 +13,15 @@ const ratings: moveRating[] = [
     "mistake", // text-highlightMistake
     "miss", // text-highlightMiss
     "blunder", // text-highlightBlunder
+    "omegabrilliant", // text-highlightOmegabrilliant
+    "blorne", // text-highlightBlorne
+    "shitty", // text-highlightShitty
+    "megablunder", // text-highlightMegablunder
+    "omegablunder", // text-highlightOmegablunder
 ]
 
 function title(str: string) {
+    if (str.startsWith("omega") || str === "shitty") return str.toUpperCase()
     return str.charAt(0).toUpperCase() + str.slice(1)
 }
 

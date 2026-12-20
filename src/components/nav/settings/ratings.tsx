@@ -19,6 +19,11 @@ const ratings: moveRating[] = [
     "miss",
     "blunder",
     "forced",
+    "omegabrilliant",
+    "blorne",
+    "shitty",
+    "megablunder",
+    "omegablunder",
 ]
 
 function serializeRatings(usedRatings: usedRatings) {

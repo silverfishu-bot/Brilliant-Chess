@@ -15,7 +15,7 @@ export type square = {
     col: number,
 }
 
-export type moveRating = "forced" | "brilliant" | "great" | "best" | "excellent" | "good" | "book" | "inaccuracy" | "mistake" | "miss" | "blunder"
+export type moveRating = "forced" | "brilliant" | "great" | "best" | "excellent" | "good" | "book" | "inaccuracy" | "mistake" | "miss" | "blunder" | "omegabrilliant" | "blorne" | "shitty" | "megablunder" | "omegablunder"
 
 export interface move {
     fen: string,
@@ -260,7 +260,51 @@ async function getBestMove(program: Worker, depth: number, signal: AbortSignal):
     })
 }
 
+const DEMON_COMMENTS: Record<string, string[]> = {
+    omegabrilliant: ["A sacrifice that ends in checkmate. Absolutely unreal.", "You gave it all up and the mate was there the whole time.", "Pure cinema. Grandpa is crying."],
+    blorne: ["You blundered and it STILL doesn't matter. Truly a Blorne move.", "That was awful, but you were so far ahead it's irrelevant.", "A Blorne move: throwing and not caring."],
+    shitty: ["That move was shitty.", "Genuinely shitty. The engine is disappointed.", "Shitty. There is no other word."],
+    megablunder: ["That is a megablunder.", "The evaluation bar just fell off a cliff.", "Mega. Blunder."],
+    omegablunder: ["An OMEGABLUNDER. Walk away from the board.", "You have been mated or ruined beyond repair.", "Chat, is this real? OMEGABLUNDER."],
+}
+
+function demonRating(rating: moveRating, n: number): { comment: string, moveRating: moveRating } {
+    const comments = DEMON_COMMENTS[rating]
+    return { moveRating: rating, comment: comments[n % comments.length] }
+}
+
 function getMoveRating(staticEval: string[], previousStaticEvals: string[][], bestMoveSan: string, moveSan: string, fen: string, color: Color, sacrifice: boolean, previousSacrice: boolean, openings: openings): { comment: string, moveRating: moveRating } {
+    const base = getBaseMoveRating(staticEval, previousStaticEvals, bestMoveSan, moveSan, fen, color, sacrifice, previousSacrice, openings)
+    const n = Math.floor(Math.random() * 3)
+    const mateAfter = staticEval[0] === 'mate'
+    const winningAfter = Number(staticEval[1]) < 0
+
+    // OMEGABRILLIANT: a brilliant sacrifice that leads to mate
+    if (base.moveRating === 'brilliant' && mateAfter && winningAfter) return demonRating('omegabrilliant', n)
+
+    if (base.moveRating !== 'blunder') return base
+
+    // OMEGABLUNDER: a blunder that walks into mate
+    if (mateAfter) return winningAfter ? base : demonRating('omegablunder', n)
+
+    const previous = previousStaticEvals[0]
+    if (!previous || previous[0] === 'mate' || !previous[1]) return base
+
+    const after = Number(staticEval[1]) / 100 * (color === 'w' ? -1 : 1)
+    const before = Number(previous[1]) / 100 * (color === 'b' ? -1 : 1)
+    const lost = color === 'w' ? before - after : after - before
+    const moverEval = color === 'w' ? after : -after
+
+    // BLORNE: a blunder, but the mover is still winning by 5+ pawns
+    if (moverEval >= 5) return demonRating('blorne', n)
+    if (lost >= 12) return demonRating('omegablunder', n)
+    if (lost >= 8) return demonRating('megablunder', n)
+    if (lost >= 6) return demonRating('shitty', n)
+
+    return base
+}
+
+function getBaseMoveRating(staticEval: string[], previousStaticEvals: string[][], bestMoveSan: string, moveSan: string, fen: string, color: Color, sacrifice: boolean, previousSacrice: boolean, openings: openings): { comment: string, moveRating: moveRating } {
     if (previousStaticEvals[0] === undefined) previousStaticEvals[0] = []
     if (previousStaticEvals[1] === undefined) previousStaticEvals[1] = []
     if (previousStaticEvals[2] === undefined) previousStaticEvals[2] = []
